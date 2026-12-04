@@ -38,7 +38,7 @@ func main() {
 			// find the index of the next point to jump to
 			for i, pt := range points {
 				if pt == string(b) {
-					fmt.Println(i)
+					// fmt.Println(i)
 					
 					// if ci is behind p, jump to p, add to d
 					if currIndex < i {
@@ -50,14 +50,13 @@ func main() {
 					}
 				}
 			}
-
-			
 		}
-
-		fmt.Println(currIndex, points[currIndex], string(b), d)
-		fmt.Printf("\n")
+		// fmt.Println(currIndex, points[currIndex], string(b), d)
+		// fmt.Printf("\n")
 		if err != nil {
 			break
 		}
 	}
+
+	// fmt.Println(slice)
 }
