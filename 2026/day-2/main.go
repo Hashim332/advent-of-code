@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"strings"
 	"os"
 	"io"
 	"errors"
@@ -19,7 +20,6 @@ func main() {
 	points := [6]string{"r", "o", "y", "g", "b", "v"} 
 	currIndex := 0
 	// start at r 
-	// in loop, read destination
 	// move current_pos to destination, record length moved
 	fmt.Println(points)
 	for {
@@ -29,17 +29,13 @@ func main() {
 			break
 		}
 		
-		// if current_point == incoming destination, move 6
-		// no update needed since we're technically at the same point
-
+		// pt1
 		if points[currIndex] == string(b) {
 			d += 6
 		} else {
 			// find the index of the next point to jump to
 			for i, pt := range points {
 				if pt == string(b) {
-					// fmt.Println(i)
-					
 					// if ci is behind p, jump to p, add to d
 					if currIndex < i {
 						d += (i - currIndex)
@@ -53,10 +49,55 @@ func main() {
 		}
 		// fmt.Println(currIndex, points[currIndex], string(b), d)
 		// fmt.Printf("\n")
+
+
 		if err != nil {
 			break
 		}
 	}
 
-	// fmt.Println(slice)
+	// pt2
+	d2 := 0 // dist
+
+	
+	data, err:= os.ReadFile("./data.txt")
+	if err != nil {
+		panic(err)
+	}
+
+	arr := strings.Split(strings.TrimSpace(string(data)), "")
+	arr = append([]string{"r"}, arr...)
+	fmt.Println(arr)
+	n := len(data) - 1
+	m := make(map[string]int)
+	for i, n := range points {
+		m[string(n)] = i
+	}
+
+	best := 0
+
+	for l := range n {
+		r := l + 1
+		if arr[l] == arr[r] {
+			d2 += 6
+			continue
+		}
+
+		// for each r, calculate how far it is (index-wise)
+		// check if we need to update the best value so far
+		// swap l and r and add to d2
+		for r < len(arr) - 1 {
+			// compare the indices using the map
+			diff := m[arr[r]] - m[arr[l]]
+			// update best 
+			best = max(best, diff)
+			// increment r
+			fmt.Println(arr[l], ":", l, "     ", arr[r], ":", r)
+			fmt.Println("best option so far", best)
+			r++
+		}
+		d += best
+	}
+
+	fmt.Println(d2)
 }
