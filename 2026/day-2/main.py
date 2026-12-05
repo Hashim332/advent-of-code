@@ -5,8 +5,13 @@ data = "r" + data
 distance = 0
 for l in range(len(data) - 1):
     r = l + 1
+    if data[l] == data[r]:
+        continue
+
     max_d = 0
-    print(l)
+
     while r < len(data) - 1:
-        print("     ", r)
+        # probs need to track prev best and curr best or indices etc. 
+
         r += 1
+
